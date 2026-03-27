@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Store | Nexus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="blob-cont">
+        <div class="yellow blob"></div>
+        <div class="red blob"></div>
+        <div class="green blob"></div>
+    </div>
+    
+    <nav class="navbar glass-nav fade-in-up">
+        <div class="nav-brand">Nexus Store</div>
+        <div class="nav-right">
+            <button id="cart-btn" class="btn secondary-btn" style="margin-right: 12px; position: relative;">
+                Cart
+                <span id="cart-badge" class="badge">0</span>
+            </button>
+            <button id="logout-btn" class="btn primary-btn outline">Sign Out</button>
+        </div>
+    </nav>
+
+    <main class="dashboard-main">
+        <div class="store-container">
+            <div class="store-header fade-in-up">
+                <h1 class="welcome-text">Welcome back, <span class="highlight">{{ username }}</span>!</h1>
+                <p class="dash-subtitle">Explore our latest premium gear.</p>
+            </div>
+            
+            <div class="product-grid" id="product-grid">
+                <!-- Products injected by app.js -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Cart Overlay -->
+    <div id="cart-overlay" class="modal-overlay hidden">
+        <div class="cart-sidebar glass-panel slide-in-right">
+            <div class="cart-header">
+                <h2>Your Cart</h2>
+                <button id="close-cart" class="close-btn">&times;</button>
+            </div>
+            
+            <div id="cart-items" class="cart-items-container">
+                <!-- Cart items injected by app.js -->
+                <div class="empty-cart-msg text-center">Your cart is empty</div>
+            </div>
+            
+            <div class="cart-footer">
+                <div class="total-row">
+                    <span>Total:</span>
+                    <span id="cart-total" class="highlight-text">$0.00</span>
+                </div>
+                <button id="checkout-btn" class="btn primary-btn checkout-btn">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

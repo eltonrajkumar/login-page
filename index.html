@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome | Nexus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="blob-cont">
+        <div class="yellow blob"></div>
+        <div class="red blob"></div>
+        <div class="green blob"></div>
+    </div>
+    
+    <div class="container glass-panel">
+        <div class="form-container" id="login-container">
+            <h2>Welcome Back</h2>
+            <p class="subtitle">Enter your credentials to access your account</p>
+            
+            <form id="login-form">
+                <div class="input-group">
+                    <label for="login-username">Username</label>
+                    <input type="text" id="login-username" required placeholder="john_doe">
+                </div>
+                <div class="input-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" required placeholder="••••••••">
+                </div>
+                
+                <div id="login-error" class="error-msg"></div>
+                
+                <button type="submit" class="btn primary-btn">
+                    <span>Sign In</span>
+                    <div class="loader hidden" id="login-loader"></div>
+                </button>
+            </form>
+            
+            <p class="switch-mode">Don't have an account? <a href="#" id="show-register">Sign Up</a></p>
+        </div>
+
+        <div class="form-container hidden" id="register-container">
+            <h2>Create Account</h2>
+            <p class="subtitle">Join Nexus to unlock all features</p>
+            
+            <form id="register-form">
+                <div class="input-group">
+                    <label for="reg-username">Username</label>
+                    <input type="text" id="reg-username" required placeholder="john_doe">
+                </div>
+                <div class="input-group">
+                    <label for="reg-password">Password</label>
+                    <input type="password" id="reg-password" required placeholder="••••••••">
+                </div>
+                
+                <div id="register-message" class="error-msg"></div>
+                
+                <button type="submit" class="btn primary-btn">
+                    <span>Sign Up</span>
+                    <div class="loader hidden" id="reg-loader"></div>
+                </button>
+            </form>
+            
+            <p class="switch-mode">Already have an account? <a href="#" id="show-login">Sign In</a></p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
